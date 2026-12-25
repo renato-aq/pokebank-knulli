@@ -1,0 +1,5 @@
+target/
+*.srm
+*.sav
+*.bak
+*.pokebank-tmp

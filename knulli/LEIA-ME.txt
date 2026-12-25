@@ -1,0 +1,46 @@
+POKEBANK PARA KNULLI
+Move Pokémon entre saves de FireRed/LeafGreen e Emerald, no próprio portátil.
+Feito para o Anbernic RG40XX H (tela de 640x480, processador ARM de 64 bits).
+
+INSTALAR
+1. Copie Pokebank.sh e a pasta pokebank para a pasta roms/ports do portátil.
+2. No menu do Knulli: Start, Game Settings, Update Gamelists.
+3. Abra Ports e escolha Pokebank.
+
+PRIMEIRO TESTE, SEM RISCO
+Use cópias, com nome próprio, que aparecem no Knulli como jogos separados.
+1. Nos dois jogos, salve pelo menu do jogo e feche.
+2. Em roms/gba, duplique as duas ROMs. Exemplo: "Emerald teste.gba".
+3. Em saves/gba, duplique os dois saves com os mesmos nomes novos.
+   Exemplo: "Emerald teste.srm".
+4. Atualize a lista de jogos, abra cada cópia e veja se o Continue aparece.
+   Feche pelo menu, sem carregar save state.
+5. No Pokebank, escolha os dois saves "teste" e mova um Pokémon.
+6. Abra as duas cópias pelo Continue. Ele tem que estar na caixa do destino e
+   ter saído da origem. Retire da caixa, lute, salve, feche e abra de novo.
+Só use os saves de verdade depois que isso funcionar.
+
+BOTÕES
+Direcional   anda; saindo pela lateral, passa para o outro jogo
+A            pega o Pokémon, solta na vaga e confirma
+B            volta ou desiste
+L1 e R1      trocam de caixa; antes da primeira fica o time
+
+CUIDADO COM SAVE STATES
+Um save state guarda também o save daquele momento. Se o jogo abrir por um
+save state antigo, o Pokémon que chegou some, e ele já saiu do outro jogo.
+Desligue Salvar/Carregar Automático (Auto Save/Load) e entre pelo Continue.
+
+SE ALGO DER ERRADO
+Cada mudança cria dois backups na pasta saves/gba, um por jogo, como
+"Emerald.srm.1766650000-0.bak". O número maior é o mais recente.
+Para voltar atrás, com os jogos fechados, faça isto NOS DOIS jogos, com os
+dois backups da mesma mudança: apague o .srm e renomeie o .bak para o nome
+que ele tinha. Voltar só um dos dois duplica ou perde o Pokémon.
+O arquivo pokebank/log.txt guarda o que aconteceu na última vez.
+Para desinstalar, apague Pokebank.sh e a pasta pokebank.
+
+A Pokédex do destino não muda: o Pokémon chega sem contar como capturado.
+
+Projeto de fã, sem ligação com a Nintendo. Não inclui ROMs, sprites nem saves.
+Fonte Barlow, licença OFL. As licenças estão na pasta licencas.

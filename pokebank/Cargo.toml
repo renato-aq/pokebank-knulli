@@ -1,0 +1,13 @@
+[package]
+name = "pokebank"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Lê e grava saves de Pokémon FireRed/LeafGreen e Emerald, e move Pokémon entre eles"
+publish = false
+
+# Nenhuma dependência externa, de propósito: compilar para o portátil fica mais simples.
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

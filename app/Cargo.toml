@@ -1,0 +1,18 @@
+[package]
+name = "pokebank-app"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Tela do pokebank para portáteis com Knulli"
+publish = false
+
+[dependencies]
+pokebank = { path = "../pokebank" }
+sdl2 = "0.39"
+fontdue = "0.9"
+
+[dev-dependencies]
+png = "0.18"
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -1,0 +1,10 @@
+/target
+/dist
+
+# Saves, backups, ROMs e logs nunca entram no repositório
+*.srm
+*.sav
+*.bak
+*.state*
+*.gba
+log.txt

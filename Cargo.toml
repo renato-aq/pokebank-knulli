@@ -1,0 +1,6 @@
+[workspace]
+members = ["pokebank", "app"]
+resolver = "3"
+
+[profile.release]
+strip = true
