@@ -2,7 +2,7 @@
 
 O aplicativo para o portátil: mostra as caixas de FireRed/LeafGreen e de Emerald lado a lado e move Pokémon entre os dois saves. Feito para o Anbernic RG40XX H com Knulli.
 
-> **Ainda não rodou num portátil nem num save real.** Foi testado no computador, com saves sintéticos, e o programa do portátil foi testado num emulador de processador ARM. Comece pelo teste com cópias, em [`knulli/LEIA-ME.txt`](knulli/LEIA-ME.txt).
+> **Rodou num RG40XX H com Knulli, em saves reais, em 25/12/2026.** Um Pokémon foi movido de FireRed para Emerald: saiu da origem, chegou na caixa do destino, lutou, e o jogo salvou e reabriu com ele. O sentido Emerald para FireRed só foi testado no computador, com saves sintéticos. Ainda assim, comece pelo teste com cópias, em [`knulli/LEIA-ME.txt`](knulli/LEIA-ME.txt).
 
 ## As pastas
 
@@ -38,9 +38,10 @@ cargo run --example telas -- /tmp/saves /tmp/telas "AADA"
 ```sh
 rustup target add aarch64-unknown-linux-gnu
 cargo install cargo-zigbuild
-pip install ziglang
 ./knulli/montar.sh
 ```
+
+O script instala o Zig sozinho (pacote `ziglang`), num ambiente Python dentro de `target/venv`. Só precisa de um `python3` no computador.
 
 O resultado fica em `dist/ports`.
 
