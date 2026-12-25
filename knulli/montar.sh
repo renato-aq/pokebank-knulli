@@ -3,11 +3,20 @@
 #
 # Precisa de: rustup target add aarch64-unknown-linux-gnu
 #             cargo install cargo-zigbuild
-#             pip install ziglang
+# O Zig (pacote ziglang) é instalado sozinho, num ambiente Python dentro de target/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 TARGET=aarch64-unknown-linux-gnu
+
+# O Python do Homebrew e o do pyenv recusam ou não têm o "pip install" solto. Um ambiente
+# próprio (venv) resolve, e o cargo-zigbuild acha o Zig pelo python3 que estiver no PATH.
+VENV=target/venv
+if ! "$VENV/bin/python3" -m ziglang version >/dev/null 2>&1; then
+    python3 -m venv "$VENV"
+    "$VENV/bin/python3" -m pip install --quiet ziglang
+fi
+export PATH="$PWD/$VENV/bin:$PATH"
 # O SDL2 já vem no Knulli e não vai no pacote. Esta cópia para ARM, publicada no PyPI, serve
 # só para o compilador conferir os nomes das funções.
 SDL=target/sdl2-arm64
